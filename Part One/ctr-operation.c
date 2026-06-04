@@ -25,7 +25,6 @@ void ctrEncrypt(const char* plainText, const char* outFile, const char* keyFile)
     unsigned char y_0 = (unsigned char)randomNumber(0, 256); unsigned short int counter = (y_0 << 8) | 0x00;
     unsigned char *C = (unsigned char *)malloc(m_len);
 
-    printf("\n[CTR-ENC] Nonce (y0): %02X\n", y_0);
     printf("[CTR-ENC] Ciphertext: ");
 
     for (int i = 0; i < m_len; i += 2) {
@@ -48,6 +47,8 @@ void ctrEncrypt(const char* plainText, const char* outFile, const char* keyFile)
         fclose(outF);
         printf(">>> Base64 encoding completed successfully. Saved to '%s' <<<\n", outFile);
     }
+
+    printf("\n[CTR-ENC] Nonce (y0): %02X\n", y_0);
 
     free(M); free(C);
 }
